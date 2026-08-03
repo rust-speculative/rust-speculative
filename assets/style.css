@@ -45,6 +45,7 @@
   --color-text:      #030303;
   --color-red:       #ff3b30;
   --color-green:       #2beb1a;
+  --color-rust:       #f08300;
 
 
   /* tipografia */
@@ -299,3 +300,6 @@ body {
   line-height: 1;
 }
 
+#finestra-opencall .finestra-contenuto a {
+  color: var(--color-rust);
+}
