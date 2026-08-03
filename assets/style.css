@@ -44,15 +44,12 @@
   --color-white:     #f4f4f2;
   --color-text:      #030303;
   --color-red:       #ff3b30;
-  --color-green:       #2beb1a;
-  --color-rust:       #f08300;
+  --color-green:     #2beb1a;
+  --color-rust:     #f08300;
 
 
-  /* tipografia */
-  --font-base:       "Amiamie", sans-serif;
-  --font-titoli:       "Ot-Brut", serif;
-  --font-size-body:  1.1rem;
-  --font-size-title: 1.5rem;
+  --size-main:     1.2rem; 
+  --size-finestra: 1.1rem; 
 
   /* layout */
   --col-gap:         0.8rem;
@@ -62,8 +59,8 @@
 /* BASE */
 html, body {
   height: 100%;
-  font-family: var(--font-base);
-  font-size: var(--font-size-body);
+  font-family: "Ot-Brut", serif;
+  font-size: var(--size-main);
   overflow-x: hidden;
 }
 
@@ -110,11 +107,9 @@ body {
 }
 
 .intestazione h1 {
-  font-size: var(--font-size-title);
   font-weight: 400;
   line-height: 1.2;
   color: var(--color-text);
-  font-family: var(--font-titoli); 
   /*
   -webkit-text-stroke-width: 0.5px;
   -webkit-text-stroke-color: var(--color-text);
@@ -122,16 +117,7 @@ body {
 }
 
 .intestazione p {
-  font-size: var(--font-size-body);
   line-height: 1.45;
-}
-
-
-.titolo-evento,
-.titolo-evento h1,
-.titolo-evento p {
-  font-family: var(--font-titoli); /* applica il font titoli anche ai figli h1/p */
-  font-size: 1.5rem; /* stessa dimensione per div, h1 e p dentro .titolo-evento */
 }
 
 .italic {
@@ -140,20 +126,19 @@ body {
 
 /* Selezione testo */
 ::selection {
-  background-color: var(--color-text); 
+  background-color: var(--color-rust); 
   color: var(--color-white);                      
 }
+
 ::-moz-selection {
-  background-color: var(--color-text);
+  background-color: var(--color-rust);
   color: var(--color-white); 
 }
 
-/* RIGA OPEN CALL DEDICATA */
 .riga-opencall {
   padding: 0 var(--margin) 1.5rem; 
 }
 
-/* Animazione e pallino lampeggiante */
 @keyframes lampeggia {
   0%, 100% { opacity: 1; }
   50%      { opacity: 0; }
@@ -176,7 +161,7 @@ body {
   animation: lampeggia 1.2s ease-in-out infinite;
 }
 
-/* Correzione del pallino dentro i titoli delle finestre */
+/* Correzione pallino dentro i titoli delle finestre */
 .finestra-titolo.live-indicator {
   padding-left: 1.2em; 
 }
@@ -184,14 +169,12 @@ body {
 .finestra-titolo.live-indicator::before {
   left: 0; 
 }
+
 /*
 .riga-opencall .data {
   font-size: 1.5rem;
 } */
 
-.riga-opencall .live-indicator {
-  font-size: 1.5rem; 
-}
 
 /* PROGRAMMA & EVENTI */
 .programma {
@@ -236,11 +219,10 @@ body {
 
 .finestra {
   position: absolute;
-  width: min(500px, 90vw);
+  width: min(600px, 90vw);
   max-height: 70vh;
   background-color: #ffffff;
   color: var(--color-text);
-  font-family: var(--font-base);
   filter: drop-shadow(rgba(0, 0, 0, 0.25) 0px 6px 20px);
   border-radius: 0px;
   overflow: hidden;
@@ -273,15 +255,12 @@ body {
 }
 
 .finestra-titolo {
-  font-size: var(--font-size-body);
   color: var(--color-text);
-  font-family: var(--font-titoli); 
 }
 
 .finestra-chiudi {
   border: none;
   background: none;
-  font-size: 1.1rem;
   line-height: 1;
   color: var(--color-text);
   cursor: pointer;
@@ -296,10 +275,62 @@ body {
   padding: 1em 1.2em;
   overflow-y: auto;
   max-height: calc(70vh - 3em);
-  font-size: var(--font-size-body);
-  line-height: 1;
+  font-family: "Amiamie", sans-serif;
+  font-size: var(--size-finestra);
+  line-height: 1.4;
 }
 
 #finestra-opencall .finestra-contenuto a {
   color: var(--color-rust);
+}
+
+/* ─────────────────────────────────────────
+   MEDIA QUERY — SCHERMO MEDIO (≤ 1024px)
+───────────────────────────────────────── */
+@media (max-width: 1024px) {
+  :root {
+    --margin:        28px;
+    --size-main:     1.3rem;
+    --size-finestra: 1rem;
+  }
+}
+
+/* ─────────────────────────────────────────
+   MEDIA QUERY — MOBILE (≤ 640px)
+───────────────────────────────────────── */
+@media (max-width: 640px) {
+  :root {
+    --margin:        16px;
+    --size-main:     1.1rem;
+    --size-finestra: 0.9rem;
+    --col-gap:       0.4rem;
+  }
+
+  /* Griglia 4 col → 2 col */
+  .griglia-layout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Rimappa colonne: data+relatore riga 1, ora+aula riga 2 */
+  .griglia-layout .data     { grid-column: 1; }
+  .griglia-layout .relatore { grid-column: 2; }
+  .griglia-layout .ora      { grid-column: 1; }
+  .griglia-layout .aula     { grid-column: 2; }
+
+  /* Header: ogni blocco testo occupa entrambe le colonne */
+  .intestazione .testo,
+  .intestazione .menu-slot {
+    grid-column: span 2;
+  }
+
+  /* Open call: data e link su righe separate a piena larghezza */
+  .riga-opencall .data,
+  .riga-opencall .relatore.col-2 {
+    grid-column: span 2;
+  }
+
+  /* Finestra: più larga su schermi piccoli */
+  .finestra {
+    width: min(92vw, 500px);
+  }
 }
