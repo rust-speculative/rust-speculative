@@ -317,19 +317,16 @@ body {
   .griglia-layout .ora      { grid-column: 1; }
   .griglia-layout .aula     { grid-column: 2; }
 
-  /* Header: ogni blocco testo occupa entrambe le colonne */
   .intestazione .testo,
   .intestazione .menu-slot {
     grid-column: span 2;
   }
 
-  /* Open call: data e link su righe separate a piena larghezza */
   .riga-opencall .data,
   .riga-opencall .relatore.col-2 {
     grid-column: span 2;
   }
 
-  /* Finestra: più larga su schermi piccoli */
   .finestra {
     width: min(92vw, 500px);
   }
