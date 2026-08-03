@@ -204,6 +204,10 @@ body {
   cursor: pointer;
 }
 
+.relatore .apri-finestra {
+  display: block;
+}
+
 .apri-finestra:hover {
   text-decoration: underline;
   text-underline-offset: 0.15em;
@@ -325,6 +329,21 @@ body {
   .riga-opencall .data,
   .riga-opencall .relatore.col-2 {
     grid-column: span 2;
+  }
+
+  /* Programma: su mobile passa a colonna singola.
+     Specificità più alta (.programma .griglia-layout) rispetto a
+     .griglia-layout da sola, quindi sovrascrive senza !important */
+  .programma .griglia-layout {
+    grid-template-columns: 1fr;
+    row-gap: 0.15rem;
+  }
+
+  .programma .griglia-layout .data,
+  .programma .griglia-layout .relatore,
+  .programma .griglia-layout .ora,
+  .programma .griglia-layout .aula {
+    grid-column: 1;
   }
 
   .finestra {
