@@ -284,7 +284,7 @@ body {
   line-height: 1.4;
 }
 
-#finestra-opencall .finestra-contenuto a {
+.finestra-contenuto a {
   color: var(--color-rust);
 }
 
@@ -306,7 +306,7 @@ body {
   :root {
     --margin:        16px;
     --size-main:     1.1rem;
-    --size-finestra: 0.9rem;
+    --size-finestra: 0.95rem;
     --col-gap:       0.4rem;
   }
 
@@ -315,7 +315,6 @@ body {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  /* Rimappa colonne: data+relatore riga 1, ora+aula riga 2 */
   .griglia-layout .data     { grid-column: 1; }
   .griglia-layout .relatore { grid-column: 2; }
   .griglia-layout .ora      { grid-column: 1; }
@@ -331,9 +330,7 @@ body {
     grid-column: span 2;
   }
 
-  /* Programma: su mobile passa a colonna singola.
-     Specificità più alta (.programma .griglia-layout) rispetto a
-     .griglia-layout da sola, quindi sovrascrive senza !important */
+  /* Programma su colonna singola */
   .programma .griglia-layout {
     grid-template-columns: 1fr;
     row-gap: 0.15rem;
@@ -347,6 +344,51 @@ body {
   }
 
   .finestra {
-    width: min(92vw, 500px);
+    position: fixed;
+    top: 10vh !important;        
+    bottom: 0 !important;       
+    left: 0;
+    right: 0;
+    width: 100vw;
+    height: auto;
+    max-height: none;
+
+    margin: 0;
+    border-left: none;
+    border-right: none;
+    border-bottom: none;
+    border-top: 1px solid var(--color-text);
+    border-radius: 0;
+    box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.25);
+
+    display: flex;
+    flex-direction: column;
+
+    transform: translateY(100%);
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
+  }
+
+  .finestra.aperta {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .finestra-barra {
+    flex-shrink: 0;
+    padding: 0.8em 1em;
+    cursor: default;
+  }
+
+  .finestra-chiudi {
+    font-size: 1.4rem;
+    padding: 0 0.3em;
+  }
+
+  .finestra-contenuto {
+    flex: 1;
+    height: 100% ;
+    max-height: none;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
   }
 }
