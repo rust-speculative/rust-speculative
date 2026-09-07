@@ -139,6 +139,10 @@ body {
   padding: 0 var(--margin) 1.5rem; 
 }
 
+#link-opencall {
+  white-space: nowrap;
+}
+
 @keyframes lampeggia {
   0%, 100% { opacity: 1; }
   50%      { opacity: 0; }
