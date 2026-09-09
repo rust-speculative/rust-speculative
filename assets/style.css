@@ -143,6 +143,11 @@ body {
   white-space: nowrap;
 }
 
+/* Distanzia il bottone cambio lingua (ITA/ENG) da INFO */
+#cambia-lingua {
+  margin-left: 1.5rem;
+}
+
 @keyframes lampeggia {
   0%, 100% { opacity: 1; }
   50%      { opacity: 0; }
@@ -232,7 +237,7 @@ body {
   background-color: #ffffff;
   color: var(--color-text);
   filter: drop-shadow(rgba(0, 0, 0, 0.25) 0px 6px 20px);
-  border-radius: 0px;
+  border-radius: 10px;
   overflow: hidden;
   opacity: 0;
   transform: scale(0.96);
@@ -334,6 +339,10 @@ body {
     grid-column: span 2;
   }
 
+  #cambia-lingua {
+    margin-left: 1rem;
+  }
+
   /* Programma su colonna singola */
   .programma .griglia-layout {
     grid-template-columns: 1fr;
@@ -362,7 +371,7 @@ body {
     border-right: none;
     border-bottom: none;
     border-top: 1px solid var(--color-text);
-    border-radius: 0;
+    border-radius: 16px 16px 0 0;  
     box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.25);
 
     display: flex;
