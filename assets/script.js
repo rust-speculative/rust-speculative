@@ -181,6 +181,10 @@ const traduzioni = {
     en: `PANEL DISCUSSION`,
     it: `PANEL DISCUSSION`
   },
+    "intro": {
+    en: `INTRODUCTION`,
+    it: `INTRODUZIONE`
+  },
 
   "bio-arianna": {
     en: `Arianna Caserta (2001) is a writer, researcher and film curator whose research focuses on moving images and internet culture, with particular emphasis on identity and online self-narration. Previously a Staff Writer for i-D Italy, she has published excerpts of her research in 032c, Dazed, Institute of Network Cultures, Flash Art, NOT, Do Not Research, and more. She is the author of <span class="italic">Teen Nihil: cinema, adolescenza e nichilismo</span> (Inactual, 2026).`,
