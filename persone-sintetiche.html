@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>rust</title>
+  <link rel="stylesheet" href="css/rust.css">
+  <script src="js/rust.js"></script>
+</head>
+<body>
+
+  <header class="intestazione">
+    <a href="index.html">research unit for speculative technologies (rust)</a>
+    <nav class="destra">
+      <span class="lingue"><button type="button" data-lingua="it" aria-pressed="true">ita</button> / <button type="button" data-lingua="en" aria-pressed="false">eng</button></span>
+      <a href="about.html">info</a>
+    </nav>
+  </header>
+
+  <!-- ricliccando sulla riga si torna alla home -->
+  <ul class="eventi singolo">
+    <li class="evento" data-ev="talk">
+      <a href="index.html" title="home">
+        <span class="bollino" data-evento="talk"><b data-n="2"></b></span>
+        <span class="titolo"><span lang="it">Persone Sintetiche. Verso un’interpretabilità semiotica</span><span lang="en">Synthetic Personas. Towards a Semiotic Interpretability</span></span>
+        <span class="con"><span lang="it">con Alessandro Y. Longo, Marco Mattei, Giorgio Craparo (reincantamento)</span><span lang="en">with Alessandro Y. Longo, Marco Mattei, Giorgio Craparo (reincantamento)</span></span>
+        <span class="tipo">talk</span>
+        <span class="data"><span lang="it">18 novembre 2026</span><span lang="en">18 November 2026</span></span>
+        <span class="luogo"><span lang="it">Palazzo Badoer, Venezia</span><span lang="en">Palazzo Badoer, Venice</span></span>
+      </a>
+    </li>
+  </ul>
+
+  <main class="dettaglio">
+
+    <div class="testo">
+      <p lang="it">Talk con Alessandro Y. Longo, Marco Mattei e Giorgio Craparo (reincantamento<sup class="rif"><a href="#nota-1" id="rif-1">1</a></sup>)</p>
+      <p lang="en">Talk with Alessandro Y. Longo, Marco Mattei and Giorgio Craparo (reincantamento<sup class="rif"><a href="#nota-1" id="rif-1-en">1</a></sup>)</p>
+
+      <p lang="it">Le ricerche sull’interpretabilità dei modelli linguistici di grandi dimensioni (LLM) adottano spesso il lessico della “persona” e leggono le regolarità geometriche del modello come tratti psicologici stabili, riattivando uno psicologismo affine alla psicometria. L’intervento di reincantamento ribalta questo nesso. È l’atto di dire “io” a far emergere la persona, che dà volto e voce agli archetipi sedimentati nel corpus di addestramento. Lo stesso vale per il soggetto umano, che riceve il proprio corpus dal sociale. Una psicologia delle macchine può allora retroagire su quella umana, e gli LLM diventano così telescopi filosofici, archivi di usi linguistici utili a osservare come una cultura produce effetti di personalità.</p>
+      <p lang="en">Research on the interpretability of large language models (LLMs) often adopts the vocabulary of the “persona” and reads the model’s geometric regularities as stable psychological traits, reviving a psychologism akin to psychometrics. Reincantamento’s intervention reverses this link. It is the act of saying “I” that brings the persona forth, giving face and voice to the archetypes sedimented in the training corpus. The same holds for the human subject, who receives their own corpus from the social. A psychology of machines can then feed back into human psychology, and LLMs become philosophical telescopes: archives of linguistic usage through which to observe how a culture produces personality effects.</p>
+
+      <!-- logo di reincantamento (da images/reincantamento_logo.svg), colorato col celeste del bollino -->
+      <svg class="occhio" viewBox="0 0 78 39" role="img" aria-label="reincantamento"><path d="M73,10v5H64V10H59V5H54V0H25V5H15v5H10v5H5v5H0V30H5V25H15v4h5v5h5v5H54V34H64V29h5V24h4V20h5V10ZM54,20v4H49v5H44v5H34V29H30V24H25V15h5V10h4V5H44v5h5v5h5Z"/><rect x="35" y="16" width="8" height="8"/></svg>
+
+      <!-- nota a piè di pagina -->
+      <aside class="note">
+        <p id="nota-1">
+          <a class="num" lang="it" href="#rif-1">1</a><a class="num" lang="en" href="#rif-1-en">1</a>
+          <span lang="it">Gruppo di ricerca e sviluppo che si occupa di tecnologia, politica e spiritualità (Berlino / Torino / Venezia).</span>
+          <span lang="en">Research &amp; Development Group exploring Technology, Politics, and Spirituality (Berlin / Turin / Venice).</span>
+          <a href="https://www.instagram.com/re.incantamento/" target="_blank" rel="noopener">@re.incantamento</a>
+          <a href="https://reincantamento.xyz/" target="_blank" rel="noopener">reincantamento.xyz</a>
+        </p>
+      </aside>
+    </div>
+
+    <!-- clic su un'immagine: si ingrandisce (clic, × o Esc per tornare) -->
+    <div class="immagini">
+      <div class="colonna">
+        <figure class="figura w100" data-ev="talk">
+          <img width="600" height="405" src="images/rust/PS_1_Elektor-Electronics.png" alt="Circuit diagram for an audio amplifier" loading="lazy">
+          <figcaption><span class="bollino doppio" data-evento="talk"><b data-n="2"></b><b data-n="A"></b></span><span lang="it">Elektor Electronics, layout PCB per amplificatore audio TDA1562Q, 2000.</span><span lang="en">Elektor Electronics, PCB layout for TDA1562Q audio amplifier, 2000.</span></figcaption>
+        </figure>
+        <figure class="figura w100" data-ev="talk">
+          <img width="1200" height="721" src="images/rust/PS_3_explored_galaxy_1980.jpg" alt="Spyral Galaxy from Star Trek" loading="lazy">
+          <figcaption><span class="bollino doppio" data-evento="talk"><b data-n="2"></b><b data-n="C"></b></span><span lang="it">Rick Sternbach (illustrazione), <i>The Explored Galaxy</i>, tratto da Stan &amp; Fred Goldstein, <i>Star Trek: Spaceflight Chronology</i> (Wallaby Books), 1980.</span><span lang="en">Rick Sternbach (illustrated by), <i>The Explored Galaxy</i>, from Stan &amp; Fred Goldstein, <i>Star Trek: Spaceflight Chronology</i> (Wallaby Books), 1980.</span></figcaption>
+        </figure>
+        <figure class="figura w100" data-ev="talk">
+          <img width="1028" height="1200" src="images/rust/PS_5_otlet_1934.jpg" alt="Paul Otlet’s diagram illustrating the link between universal knowledge and the classification of documents" loading="lazy">
+          <figcaption><span class="bollino doppio" data-evento="talk"><b data-n="2"></b><b data-n="E"></b></span>Paul Otlet, <i>L’univers, l’intelligence, la science, le livre</i>, 1934.</figcaption>
+        </figure>
+      </div>
+
+      <div class="colonna">
+        <figure class="figura w100" data-ev="talk">
+          <img width="1200" height="832" src="images/rust/PS_2_stelarc_third-hand.jpg" alt="Stelarc, schema della performance The third hand" loading="lazy">
+          <figcaption><span class="bollino doppio" data-evento="talk"><b data-n="2"></b><b data-n="B"></b></span><span lang="it">Stelarc, <i>The third hand</i>, 1981-1984.</span><span lang="en">Stelarc, <i>The Third Hand</i>, 1981-1984.</span></figcaption>
+        </figure>
+        <figure class="figura w100" data-ev="talk">
+          <img width="640" height="370" src="images/rust/PS_4_robotic-master-slave-manipulator_1997.jpg" alt="Disegno tecnico di un manipolatore robotico" loading="lazy">
+          <figcaption><span class="bollino doppio" data-evento="talk"><b data-n="2"></b><b data-n="D"></b></span><span lang="it">Mark E. Rosheim, <i>Robotic Master-Slave Manipulator</i> (Brevetto US 5845540), 1997.</span><span lang="en">Mark E. Rosheim, <i>Robotic Master-Slave Manipulator</i> (US Patent 5845540), 1997.</span></figcaption>
+        </figure>
+        <figure class="figura w100" data-ev="talk">
+          <img width="397" height="423" src="images/rust/PS_6_tiqqun_1_p4_1999.jpg" alt="Drago meccanico su ruote" loading="lazy">
+          <figcaption><span class="bollino doppio" data-evento="talk"><b data-n="2"></b><b data-n="F"></b></span><span lang="it">Disegno dalla rivista francese <i>Tiqqun</i>, n. 1, p. 4, 1999.</span><span lang="en">Illustration from the French magazine <i>Tiqqun</i>, no. 1, p. 4, 1999.</span></figcaption>
+        </figure>
+      </div>
+    </div>
+
+  </main>
+
+</body>
+</html>

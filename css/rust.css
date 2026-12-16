@@ -1,0 +1,349 @@
+/* ════════════════════════════════════════════════════════════
+   RUST — research unit for speculative technologies
+   Misure ricavate dalla tavola di 1920px:
+   margini 40px, testo 16px / interlinea 18px, righe evento ogni 52px,
+   48px sopra e sotto le linee, 4 colonne.
+   ════════════════════════════════════════════════════════════ */
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* Arial CE (se installato) solo per i caratteri ASCII: nella versione CE
+   le lettere accentate (à, è, ò…) sono mappate su glifi dell'Europa
+   centrale (ŕ, č, ň…), quindi quelle le disegna Arial, identico nel disegno. */
+@font-face {
+  font-family: "Rust Arial CE";
+  src: local("Arial CE"), local("ArialCE"), local("Arial CE Regular"), local("ArialCE-Regular");
+  unicode-range: U+0020-007E;
+}
+
+:root {
+  --fondo: #e8e8e8;
+  --inchiostro: #1c1c1c;
+  --linea: #1c1c1c;
+  --seminario: #f0c3a8;   /* arancio pastello */
+  --talk: #c0d5f0;        /* azzurro pastello */
+  /* stessi toni, più carichi, per il testo (il pastello sul grigio non si legge) */
+  --seminario-testo: #e2834b;
+  --talk-testo: #5b9bdc;
+  --m: clamp(16px, 2.1vw, 48px);       /* margine laterale */
+  --gap: clamp(16px, 2.8vw, 64px);     /* spazio tra colonne */
+  --aria: clamp(22px, 2.5vw, 56px);    /* spazio sopra/sotto le linee (48px a 1920) */
+  --dur: .35s;
+  --curva: cubic-bezier(.4, 0, .2, 1);
+}
+
+html { background: var(--fondo); }
+
+body {
+  font-family: "Rust Arial CE", Arial, Helvetica, sans-serif;
+  font-size: clamp(12px, .833vw, 17px);   /* 16px a 1920 */
+  line-height: 1.125;                     /* 18px a 1920 */
+  color: var(--inchiostro);
+  background: var(--fondo);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* testo selezionato: arancio come il bollino */
+::selection { background: var(--seminario); color: var(--inchiostro); }
+
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; height: auto; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+
+/* ── LINGUA ─────────────────────────────────────────────────── */
+
+html[data-lingua="en"] body [lang="it"],
+html:not([data-lingua="en"]) body [lang="en"] { display: none !important; }
+
+/* ── INTESTAZIONE ───────────────────────────────────────────── */
+
+.intestazione {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1em;
+  padding: clamp(16px, 2vw, 44px) var(--m) clamp(14px, 1.6vw, 34px);
+  background: var(--fondo);
+  border-bottom: 1px solid var(--linea);
+}
+
+.destra { display: flex; gap: 2.5em; white-space: nowrap; }
+
+.intestazione a,
+.lingue button { transition: opacity var(--dur); }
+.intestazione a:hover,
+.lingue button:hover { opacity: .5; }
+.intestazione a[aria-current="page"] { text-decoration: underline; text-underline-offset: .2em; }
+
+/* lingua attiva: sottolineata (come "info" quando sei nella pagina info) */
+.lingue button[aria-pressed="true"] { text-decoration: underline; text-underline-offset: .2em; }
+
+/* ── MESCOLA (shuffle delle immagini, in basso a destra) ────── */
+
+.mescola {
+  position: fixed;
+  right: var(--m);
+  bottom: var(--m);
+  z-index: 20;
+  /* nessun padding: il bordo destro delle frecce cade sul margine,
+     come "info" nell'intestazione */
+  width: 1.5em;
+  height: 1.5em;
+  display: block;
+  background: var(--fondo);   /* resta leggibile quando passa sopra un'immagine */
+  box-shadow: 0 0 0 .35em var(--fondo);
+  overflow: visible;
+  transition: opacity var(--dur);
+}
+.mescola:hover { opacity: .5; }
+.mescola svg { display: block; width: 100%; height: 100%; overflow: visible; }
+
+/* ── ELENCO EVENTI ──────────────────────────────────────────── */
+
+.eventi {
+  list-style: none;
+  padding: var(--aria) var(--m) 0;
+}
+
+.eventi.singolo {
+  padding-bottom: var(--aria);
+  border-bottom: 1px solid var(--linea);
+}
+
+.evento a {
+  display: grid;
+  grid-template-columns: 3.42% 25.27% 36.14% 8.86% 12.83% 1fr;
+  align-items: center;
+}
+
+/* righe ogni 52px a 1920: 18px di riga + 34px di spazio */
+.evento + .evento { margin-top: 2em; }
+
+.evento a > span:not(.bollino) { margin-right: .6em; }
+
+/* passando sulla riga, le scritte dell'evento prendono il suo colore */
+.evento[data-ev="seminario"] a:hover { color: var(--seminario-testo); }
+.evento[data-ev="talk"] a:hover      { color: var(--talk-testo); }
+
+/* ── BOLLINO (pillola colorata con "(1)" o "(1)(A)" in Arial) ── */
+
+.bollino {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.2em;
+  height: 1.08em;
+  padding: 0 .5em;
+  border-radius: 1em;
+  flex-shrink: 0;
+  color: var(--inchiostro);   /* il testo resta nero anche quando la riga si colora */
+}
+/* larghezza fissa e allineato a sinistra: nella griglia altrimenti si allarga
+   fino al titolo e sparisce lo spazio tra i due */
+.evento .bollino { width: 2.5em; min-width: 0; height: 1.125em; justify-self: start; padding: 0; }
+/* misurato: alzato di 0.1em il centro cade su quello delle maiuscole del titolo */
+@media (min-width: 901px) { .evento .bollino { translate: 0 -.078em; } }
+.bollino[data-evento="seminario"] { background: var(--seminario); }
+.bollino[data-evento="talk"]      { background: var(--talk); }
+
+/* ogni <b data-n="…"> diventa "(…)": (1) nell'elenco, (1)(A) nelle didascalie */
+.bollino b { font-weight: 400; }
+.bollino b::before {
+  content: "(" attr(data-n) ")";
+  display: block;
+  font-size: .72em;
+  line-height: 1;
+  text-box: trim-both cap alphabetic;   /* centra sulle maiuscole */
+}
+
+/* ── GRIGLIA IMMAGINI (home) ────────────────────────────────── */
+
+.archivio {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  column-gap: var(--gap);
+  padding: clamp(40px, 4.6vw, 96px) var(--m) clamp(60px, 8vw, 160px);
+}
+
+.colonna {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(48px, 5.6vw, 120px);
+}
+.colonna:nth-child(2) { padding-top: .5vw; }
+.colonna:nth-child(3) { padding-top: 0; margin-top: -2.2vw; }
+.colonna:nth-child(4) { margin-top: -2.4vw; }
+
+/* ── FIGURA ─────────────────────────────────────────────────── */
+
+.figura a { display: block; }
+.figura img {
+  mix-blend-mode: multiply;      /* il bianco della carta prende il grigio del fondo */
+  filter: grayscale(1) contrast(1.05);
+}
+.figura.foto img { mix-blend-mode: normal; }
+
+/* didascalia: circa 2pt più piccola del testo (16px → 13.3px a 1920);
+   il bollino sta nella riga e il testo, andando a capo, torna sotto di lui */
+.figura figcaption,
+.lente figcaption {
+  font-size: 1em;                    /* didascalie grandi come i titoli */
+  line-height: 1.2;
+}
+.figura figcaption { margin-top: .8em; }
+figcaption .bollino {
+  /* misurato: così il centro del bollino cade sul centro delle maiuscole */
+  vertical-align: .134em;
+  margin-right: .35em;
+}
+
+/* home: passando su un'immagine la sua didascalia prende il colore dell'evento */
+.archivio .figura[data-ev="seminario"]:hover figcaption { color: var(--seminario-testo); }
+.archivio .figura[data-ev="talk"]:hover figcaption      { color: var(--talk-testo); }
+
+.w100 { width: 100%; }
+.w90  { width: 90%; }
+.w85  { width: 85%; }
+.w75  { width: 75%; }
+.w65  { width: 65%; }
+.a-destra { align-self: flex-end; }
+.centro   { align-self: center; }
+
+/* ── PAGINA DI DETTAGLIO / ABOUT ────────────────────────────── */
+
+.dettaglio {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  column-gap: var(--gap);
+  padding: var(--aria) var(--m) clamp(60px, 8vw, 160px);
+}
+
+.testo {
+  grid-column: 1 / span 2;
+  padding-right: var(--gap);
+}
+/* una riga vuota tra i blocchi. Con gap (e non margin) i paragrafi nascosti
+   dell'altra lingua non aggiungono spazio */
+.testo { display: flex; flex-direction: column; gap: 1.125em; }
+
+.testo a { text-decoration: underline; text-underline-offset: .2em; transition: opacity var(--dur); }
+.testo a:hover { opacity: .5; }
+
+/* ── NOTE A PIÈ DI PAGINA (Liminal Milieux) ─────────────────── */
+
+/* la colonna di testo è alta quanto la riga: le note scendono in fondo */
+
+.rif { font-size: .65em; line-height: 0; vertical-align: .55em; margin-left: .05em; }
+.testo .rif a,
+.note .num { text-decoration: none; }
+/* numeri delle note nel testo: colore dell'evento della pagina */
+body:has(.evento[data-ev="seminario"]) .testo .rif a { color: var(--seminario-testo); }
+body:has(.evento[data-ev="talk"])      .testo .rif a { color: var(--talk-testo); }
+.testo .rif a:hover,
+.note .num:hover { opacity: .5; }
+
+/* le note seguono il testo, staccate da un paio di righe */
+.note {
+  padding-top: 1.125em;
+  font-size: 1em;                    /* come le didascalie */
+  line-height: 1.2;
+}
+.note p + p { margin-top: 1em; }
+.note .num {
+  display: inline-block;
+  min-width: 1.2em;
+  font-size: .8em;
+  vertical-align: .3em;
+}
+.note p, .rif a { scroll-margin-top: 6em; }   /* il link non finisce sotto l'intestazione fissa */
+
+/* logo di reincantamento: SVG scritto nella pagina, colorato col celeste del bollino */
+.occhio { display: block; width: 2.6em; height: auto; aspect-ratio: 78 / 39; fill: var(--talk); }
+
+.immagini {
+  grid-column: 3 / span 2;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: var(--gap);
+  align-items: start;
+}
+.immagini .colonna:nth-child(2) { margin-top: 0; padding-top: 0; }
+.immagini .colonna:first-child  { padding-top: 1.4vw; }
+
+.dettaglio .figura img { cursor: zoom-in; }
+
+/* ── LENTE (immagine ingrandita) ────────────────────────────── */
+
+.lente {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: .9em;
+  padding: calc(var(--m) * 2.5) var(--m) var(--m);
+  background: rgba(232, 232, 232, .96);
+  cursor: zoom-out;
+  visibility: hidden;
+}
+.lente.aperta { visibility: visible; }
+.lente img {
+  max-width: min(86vw, 1100px);
+  max-height: 78vh;
+  width: auto;
+  height: auto;
+  mix-blend-mode: multiply;
+  filter: grayscale(1) contrast(1.05);
+}
+.lente.foto img { mix-blend-mode: normal; }
+.lente figcaption { max-width: min(86vw, 1100px); }
+.lente .chiudi {
+  position: absolute;
+  top: var(--m);
+  right: var(--m);
+  font-size: 1.6em;
+  line-height: 1;
+}
+.lente .chiudi:hover { opacity: .5; }
+
+/* ── RESPONSIVE ─────────────────────────────────────────────── */
+
+@media (max-width: 900px) {
+  body { font-size: 13px; line-height: 1.25; }
+
+  .destra { gap: 1.5em; }
+
+  .evento a {
+    grid-template-columns: 2.5em 1fr;
+    column-gap: .8em;
+    row-gap: .1em;
+    align-items: start;
+  }
+  .evento a > span:not(.bollino) { grid-column: 2; margin-right: 0; }
+  .evento a > .bollino { margin-top: .1em; }
+  .evento .con { opacity: .7; }
+  .evento + .evento { margin-top: 1.6em; }
+
+  .archivio { grid-template-columns: 1fr 1fr; row-gap: 56px; }
+  .colonna:nth-child(n) { margin-top: 0; padding-top: 0; }
+  .colonna:nth-child(odd) { grid-column: 1; }
+  .colonna:nth-child(even) { grid-column: 2; }
+  .archivio .colonna:nth-child(3),
+  .archivio .colonna:nth-child(4) { grid-row: 2; }
+
+  .dettaglio { grid-template-columns: 1fr; row-gap: 56px; }
+  .testo { grid-column: 1; padding-right: 0; }
+  .immagini { grid-column: 1; }
+}
+
+@media (max-width: 520px) {
+  .intestazione { flex-direction: column; gap: .6em; }
+  .archivio { grid-template-columns: 1fr; }
+  .archivio .colonna:nth-child(n) { grid-column: 1; grid-row: auto; }
+  .colonna { gap: 56px; }
+  .w65, .w75 { width: 85%; }
+}
